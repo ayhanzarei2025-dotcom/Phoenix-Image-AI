@@ -1,0 +1,23 @@
+# Phoenix Image Backend — pinned for reproducibility
+# Python 3.10 or 3.11 recommended
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+
+# PyTorch — install the correct CUDA wheel separately from pytorch.org
+# Example (CUDA 12.1): pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1.0
+torchvision>=0.16.0
+
+diffusers==0.31.0
+transformers==4.47.1
+accelerate==1.2.1
+safetensors==0.4.5
+pillow==11.0.0
+numpy>=1.26.0
+
+# Optional but useful
+psutil==6.1.1
