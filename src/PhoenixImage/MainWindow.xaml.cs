@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using PhoenixImage.Views;
 
 namespace PhoenixImage;
 
@@ -8,7 +9,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        // Default page
         NavigateTo("Dashboard");
     }
 
@@ -22,52 +22,84 @@ public partial class MainWindow : Window
 
     private void NavigateTo(string page)
     {
-        // Placeholder content until full Views are implemented
-        var panel = new StackPanel { Margin = new Thickness(0) };
-
-        var title = new TextBlock
+        ContentArea.Content = page switch
         {
-            Text = page,
+            "Create" => new CreateImageView(),
+            "About" => CreateAboutView(),
+            "Dashboard" => CreateSimpleView("Dashboard", "Welcome to Phoenix Image — Offline local AI image generation.\n\nUse the sidebar to create images, manage models, and view your gallery."),
+            "Gallery" => CreateSimpleView("Gallery", "Gallery will show generated images from the outputs folder and history.\n(Full grid view coming in next iteration)"),
+            "History" => CreateSimpleView("History", "Generation history is stored in SQLite and will be displayed here."),
+            "Models" => CreateSimpleView("Model Manager", "Check local model paths, validate snapshots, and see which engine is loaded.\n\nPlace models in:\n• models/sdxl-base/\n• models/sdxl-turbo/"),
+            "Hardware" => CreateSimpleView("Hardware Monitor", "GPU / CUDA / Backend status will be shown here (from /health endpoint)."),
+            "Settings" => CreateSimpleView("Settings", "Backend URL, default resolution, paths, and language settings."),
+            _ => CreateSimpleView(page, "")
+        };
+    }
+
+    private UIElement CreateSimpleView(string title, string body)
+    {
+        var panel = new StackPanel();
+        panel.Children.Add(new TextBlock
+        {
+            Text = title,
             FontSize = 28,
             FontWeight = FontWeights.SemiBold,
             Foreground = (System.Windows.Media.Brush)FindResource("BrushTextPrimary"),
             Margin = new Thickness(0, 0, 0, 12)
-        };
-
-        var subtitle = new TextBlock
+        });
+        panel.Children.Add(new TextBlock
         {
-            Text = page switch
-            {
-                "Dashboard" => "Welcome to Phoenix Image — Offline local AI image generation.",
-                "Create" => "Generate images with Phoenix Quality or Phoenix Fast engines.",
-                "Gallery" => "Browse previously generated images.",
-                "History" => "Full generation history with metadata.",
-                "Models" => "Manage and validate local model snapshots.",
-                "Hardware" => "System and GPU diagnostics.",
-                "Settings" => "Application and generation preferences.",
-                "About" => "Phoenix Image  ·  Personal Edition  ·  Creator: آیهان زارعی پور گلشنی زاد",
-                _ => ""
-            },
+            Text = body,
             FontSize = 14,
             Foreground = (System.Windows.Media.Brush)FindResource("BrushTextSecondary"),
             TextWrapping = TextWrapping.Wrap
-        };
+        });
+        return panel;
+    }
 
-        panel.Children.Add(title);
-        panel.Children.Add(subtitle);
-
-        if (page == "About")
+    private UIElement CreateAboutView()
+    {
+        var panel = new StackPanel();
+        panel.Children.Add(new TextBlock
         {
-            var extra = new TextBlock
-            {
-                Text = "\nVersion 0.1.0\nOffline-first / Local AI\nSource code: MIT License\nModel weights: separate licenses (see docs/MODEL-LICENSES.md)",
-                FontSize = 13,
-                Foreground = (System.Windows.Media.Brush)FindResource("BrushTextSecondary"),
-                Margin = new Thickness(0, 16, 0, 0)
-            };
-            panel.Children.Add(extra);
-        }
-
-        ContentArea.Content = panel;
+            Text = "Phoenix Image",
+            FontSize = 32,
+            FontWeight = FontWeights.Bold,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushAccentGold")
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Personal Edition  •  Version 0.1.0",
+            FontSize = 16,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushTextPrimary"),
+            Margin = new Thickness(0, 4, 0, 16)
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Offline-first / Local AI image generation for Windows 11",
+            FontSize = 14,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushTextSecondary"),
+            Margin = new Thickness(0, 0, 0, 24)
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = "سازنده: آیهان زارعی پور گلشنی زاد",
+            FontSize = 15,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushTextPrimary")
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Creator: Ayhan Zarei Pour Golshani Zad",
+            FontSize = 14,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushTextSecondary"),
+            Margin = new Thickness(0, 4, 0, 24)
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = "Source code: MIT License\nModel weights: separate licenses (Stability AI / Hugging Face)\nSee docs/MODEL-LICENSES.md",
+            FontSize = 13,
+            Foreground = (System.Windows.Media.Brush)FindResource("BrushTextSecondary")
+        });
+        return panel;
     }
 }
