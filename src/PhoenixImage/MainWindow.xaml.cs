@@ -25,13 +25,13 @@ public partial class MainWindow : Window
         ContentArea.Content = page switch
         {
             "Create" => new CreateImageView(),
+            "Gallery" => new GalleryView(),
+            "History" => new HistoryView(),
             "Models" => new ModelManagerView(),
             "About" => CreateAboutView(),
             "Dashboard" => CreateSimpleView("Dashboard", "Welcome to Phoenix Image — Offline local AI image generation.\n\n1. Start the backend (scripts/start-backend.ps1)\n2. Place models in models/sdxl-base and models/sdxl-turbo\n3. Go to Create Image and generate."),
-            "Gallery" => CreateSimpleView("Gallery", "Gallery will list images from the outputs folder and history database.\nFull thumbnail grid will be added next."),
-            "History" => CreateSimpleView("History", "All generations are saved in a local SQLite database.\nA full list view with search and delete will be completed soon."),
-            "Hardware" => CreateSimpleView("Hardware Monitor", "Live GPU / CUDA / Backend status is available via the /health endpoint.\nOpen Model Manager and click Refresh to see current device info."),
-            "Settings" => CreateSimpleView("Settings", "Settings (Backend URL, default resolution, paths) are stored in %AppData%\\PhoenixImage\\settings.json"),
+            "Hardware" => CreateSimpleView("Hardware Monitor", "Open Model Manager and click Refresh to see live GPU / CUDA / Backend status from the /health endpoint."),
+            "Settings" => CreateSimpleView("Settings", "Settings are stored in %AppData%\\PhoenixImage\\settings.json\nBackend URL, default resolution and paths can be edited there for now."),
             _ => CreateSimpleView(page, "")
         };
     }
