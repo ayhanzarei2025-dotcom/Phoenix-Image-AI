@@ -1,0 +1,44 @@
+<UserControl x:Class="PhoenixImage.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="History" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource BrushTextPrimary}" VerticalAlignment="Center"/>
+            <Button Content="Refresh" Style="{StaticResource PhoenixButton}" Margin="16,0,0,0" Click="Refresh_Click"/>
+        </StackPanel>
+
+        <ListView x:Name="HistoryList" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{StaticResource BrushBackgroundPanel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Prompt}" FontWeight="SemiBold" Foreground="{StaticResource BrushTextPrimary}" TextTrimming="CharacterEllipsis" MaxWidth="700"/>
+                                <TextBlock Foreground="{StaticResource BrushTextSecondary}" FontSize="12" Margin="0,4,0,0">
+                                    <Run Text="{Binding Engine}"/> | 
+                                    <Run Text="{Binding Width}"/>x<Run Text="{Binding Height}"/> | 
+                                    Steps: <Run Text="{Binding Steps}"/> | 
+                                    Seed: <Run Text="{Binding Seed}"/> | 
+                                    <Run Text="{Binding CreatedAt, StringFormat={}{0:yyyy-MM-dd HH:mm}}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding ImagePath}" FontSize="11" Foreground="{StaticResource BrushTextSecondary}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Delete" Style="{StaticResource PhoenixButton}" 
+                                    Tag="{Binding Id}" Click="Delete_Click" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</UserControl>
