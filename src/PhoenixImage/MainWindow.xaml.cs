@@ -25,13 +25,13 @@ public partial class MainWindow : Window
         ContentArea.Content = page switch
         {
             "Create" => new CreateImageView(),
+            "Models" => new ModelManagerView(),
             "About" => CreateAboutView(),
-            "Dashboard" => CreateSimpleView("Dashboard", "Welcome to Phoenix Image — Offline local AI image generation.\n\nUse the sidebar to create images, manage models, and view your gallery."),
-            "Gallery" => CreateSimpleView("Gallery", "Gallery will show generated images from the outputs folder and history.\n(Full grid view coming in next iteration)"),
-            "History" => CreateSimpleView("History", "Generation history is stored in SQLite and will be displayed here."),
-            "Models" => CreateSimpleView("Model Manager", "Check local model paths, validate snapshots, and see which engine is loaded.\n\nPlace models in:\n• models/sdxl-base/\n• models/sdxl-turbo/"),
-            "Hardware" => CreateSimpleView("Hardware Monitor", "GPU / CUDA / Backend status will be shown here (from /health endpoint)."),
-            "Settings" => CreateSimpleView("Settings", "Backend URL, default resolution, paths, and language settings."),
+            "Dashboard" => CreateSimpleView("Dashboard", "Welcome to Phoenix Image — Offline local AI image generation.\n\n1. Start the backend (scripts/start-backend.ps1)\n2. Place models in models/sdxl-base and models/sdxl-turbo\n3. Go to Create Image and generate."),
+            "Gallery" => CreateSimpleView("Gallery", "Gallery will list images from the outputs folder and history database.\nFull thumbnail grid will be added next."),
+            "History" => CreateSimpleView("History", "All generations are saved in a local SQLite database.\nA full list view with search and delete will be completed soon."),
+            "Hardware" => CreateSimpleView("Hardware Monitor", "Live GPU / CUDA / Backend status is available via the /health endpoint.\nOpen Model Manager and click Refresh to see current device info."),
+            "Settings" => CreateSimpleView("Settings", "Settings (Backend URL, default resolution, paths) are stored in %AppData%\\PhoenixImage\\settings.json"),
             _ => CreateSimpleView(page, "")
         };
     }
