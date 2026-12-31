@@ -28,10 +28,10 @@ public partial class MainWindow : Window
             "Gallery" => new GalleryView(),
             "History" => new HistoryView(),
             "Models" => new ModelManagerView(),
+            "Hardware" => new HardwareMonitorView(),
+            "Settings" => new SettingsView(),
             "About" => CreateAboutView(),
             "Dashboard" => CreateSimpleView("Dashboard", "Welcome to Phoenix Image — Offline local AI image generation.\n\n1. Start the backend (scripts/start-backend.ps1)\n2. Place models in models/sdxl-base and models/sdxl-turbo\n3. Go to Create Image and generate."),
-            "Hardware" => CreateSimpleView("Hardware Monitor", "Open Model Manager and click Refresh to see live GPU / CUDA / Backend status from the /health endpoint."),
-            "Settings" => CreateSimpleView("Settings", "Settings are stored in %AppData%\\PhoenixImage\\settings.json\nBackend URL, default resolution and paths can be edited there for now."),
             _ => CreateSimpleView(page, "")
         };
     }
