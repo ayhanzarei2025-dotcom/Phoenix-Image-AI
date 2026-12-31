@@ -1,0 +1,43 @@
+<UserControl x:Class="PhoenixImage.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="520">
+            <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource BrushTextPrimary}" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Backend URL" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="BackendUrlBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Width" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="DefaultWidthBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Height" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="DefaultHeightBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Steps (Quality)" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="StepsQualityBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Steps (Fast)" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="StepsFastBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Guidance (Quality)" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="GuidanceQualityBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Default Guidance (Fast)" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="GuidanceFastBox" Margin="0,0,0,16"/>
+
+            <TextBlock Text="Language (fa / en)" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4"/>
+            <TextBox x:Name="LanguageBox" Margin="0,0,0,24"/>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Save Settings" Style="{StaticResource PhoenixButton}" Click="Save_Click" Width="140"/>
+                <Button Content="Reload" Style="{StaticResource PhoenixButton}" Click="Reload_Click" Width="100" Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <TextBlock x:Name="SaveStatus" Foreground="{StaticResource BrushTextSecondary}" Margin="0,16,0,0" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Settings are stored in %AppData%\PhoenixImage\settings.json" 
+                       Foreground="{StaticResource BrushTextSecondary}" FontSize="12" Margin="0,24,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
