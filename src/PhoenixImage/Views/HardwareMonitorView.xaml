@@ -1,0 +1,46 @@
+<UserControl x:Class="PhoenixImage.Views.HardwareMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBlock Text="Hardware Monitor" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource BrushTextPrimary}" VerticalAlignment="Center"/>
+                <Button Content="Refresh" Style="{StaticResource PhoenixButton}" Margin="16,0,0,0" Click="Refresh_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="OverallStatus" Text="Click Refresh to query the backend." 
+                       Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,20" TextWrapping="Wrap"/>
+
+            <!-- Backend Card -->
+            <Border Background="{StaticResource BrushBackgroundPanel}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Backend" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource BrushAccentGold}"/>
+                    <TextBlock x:Name="BackendStatus" Text="Status: —" Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="BackendUptime" Text="Uptime: —" Foreground="{StaticResource BrushTextSecondary}" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="BackendVersions" Text="Versions: —" Foreground="{StaticResource BrushTextSecondary}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- GPU Card -->
+            <Border Background="{StaticResource BrushBackgroundPanel}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="GPU / CUDA" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource BrushAccentGold}"/>
+                    <TextBlock x:Name="GpuName" Text="GPU: —" Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="CudaStatus" Text="CUDA Available: —" Foreground="{StaticResource BrushTextSecondary}" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="DeviceStatus" Text="Device: —" Foreground="{StaticResource BrushTextSecondary}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Engine Card -->
+            <Border Background="{StaticResource BrushBackgroundPanel}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Loaded Engine" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource BrushAccentGold}"/>
+                    <TextBlock x:Name="LoadedEngine" Text="Engine: none" Foreground="{StaticResource BrushTextPrimary}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Note: VRAM usage numbers are only accurate when measured on the real machine. Values shown here come from the backend /health endpoint." 
+                       Foreground="{StaticResource BrushTextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
